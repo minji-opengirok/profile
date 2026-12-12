@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>조민지 프로필</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<style>
+  :root { --ink:#1b1b1b; --sub:#666; --line:#e4e4e0; --bg:#efefec; --paper:#fff; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif; font-size:14px; line-height:1.7; -webkit-font-smoothing:antialiased; }
+  .topbar { max-width:920px; margin:20px auto 0; padding:0 16px; display:flex; justify-content:flex-end; }
+  .btn { font:inherit; font-size:13px; border:1px solid #cfcfca; background:#fff; color:var(--ink); padding:5px 12px; border-radius:6px; cursor:pointer; }
+  .btn:hover { background:#f6f6f3; }
+  .paper { max-width:920px; margin:12px auto 40px; background:var(--paper); display:grid; grid-template-columns:230px minmax(0,1fr); }
+  aside { padding:28px 24px; border-right:1px solid var(--line); }
+  .photo { width:100%; aspect-ratio:2/3; object-fit:cover; object-position:center top; background:#eee; display:block; }
+  .name { font-size:24px; font-weight:600; margin-top:18px; line-height:1.3; }
+  .name-en { font-size:13px; color:var(--sub); }
+  .role { margin-top:10px; color:var(--sub); font-size:13px; }
+  .contact { margin-top:8px; font-size:12px; word-break:break-all; }
+  .contact a { color:var(--sub); text-decoration:none; }
+  .nav { margin-top:20px; display:flex; flex-direction:column; gap:4px; font-size:13px; }
+  .nav a { color:var(--sub); text-decoration:none; }
+  .nav a:hover { color:var(--ink); }
+  main { padding:30px 36px 36px; }
+  .intro { margin:0 0 6px; }
+  h2 { font-size:15px; font-weight:600; margin:28px 0 8px; padding-bottom:5px; border-bottom:1px solid var(--line); }
+  h2:first-of-type { margin-top:22px; }
+  h3 { font-size:13px; font-weight:600; color:var(--sub); margin:14px 0 4px; }
+  ul { list-style:none; margin:0; padding:0; }
+  li { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:12px; padding:1px 0; }
+  li.res { padding:4px 0; }
+  li .d { color:var(--sub); font-size:13px; white-space:nowrap; }
+  li .t { min-width:0; }
+  .aud { color:var(--sub); font-size:13px; }
+  @media (max-width:720px) {
+    .paper { grid-template-columns:1fr; }
+    aside { border-right:0; border-bottom:1px solid var(--line); display:grid; grid-template-columns:120px 1fr; gap:16px; align-items:start; }
+    .nav { display:none; }
+    .photo { grid-row:1 / span 3; }
+    .name { margin-top:0; align-self:end; }
+    .name-en, .role, .contact { grid-column:2; margin-top:0; }
+    .role { margin-top:6px; }
+    main { padding:22px 20px 28px; }
+    li { grid-template-columns:1fr; gap:0; }
+  }
+  .stamp { display:none; }
+  @page { size:A4; margin:12mm; }
+  @media print {
+    body { background:#fff; font-size:11px; line-height:1.55; }
+    .topbar, .nav { display:none; }
+    .paper { margin:0; max-width:none; grid-template-columns:170px minmax(0,1fr); }
+    aside { padding:0 16px 0 0; }
+    main { padding:0 0 0 20px; }
+    h2 { margin:16px 0 6px; break-after:avoid; }
+    li { break-inside:avoid; }
+    .paper { padding-bottom:10mm; }
+    .stamp { display:block; position:fixed; right:0; bottom:0; font-size:12px; color:var(--ink); }
+  }
+</style>
+</head>
+<body>
+<div class="stamp" id="stamp"></div>
+<div class="topbar"><button class="btn" id="pdf">A4 PDF 저장</button></div>
+<div class="paper">
+  <aside>
+    <img class="photo" src="photo.jpg" alt="조민지">
+    <div class="name">조민지</div>
+    <div class="name-en">Cho Minji</div>
+    <div class="role">투명사회를 위한 정보공개센터 사무국장</div>
+    <div class="contact"><a href="mailto:cmj@opengirok.or.kr">cmj@opengirok.or.kr</a></div>
+    <nav class="nav" id="nav"></nav>
+  </aside>
+  <main id="main"></main>
+</div>
+
+<script>
+const INTRO = "정보공개 청구와 소송, 제도 개선, 교육 일을 하고 있습니다. 서울와치 운영위원으로 의회 감시 활동에도 함께하고 있습니다.";
+
+const S = [
+  { id:"career", name:"활동", items:[
+    ["2013.03~", "투명사회를 위한 정보공개센터 (2019.01~ 사무국장)"],
+    ["2018.01~", "함께하는 시민행동 운영위원"],
+    ["2022.01~", "서울와치 운영위원"]
+  ]},
+  { id:"edu", name:"학력·자격", items:[
+    ["2021.03~2024.02", "한양대학교 공공정책대학원 법무학과 졸업"],
+    ["2012", "사회복지사 1급"]
+  ]},
+  { id:"comm", name:"외부위원", groups:[
+    { name:"현재", items:[
+      ["2026.11~", "성동광진교육지원청 정보공개심의위원"],
+      ["2026.09~", "인천 검단구 정보공개심의회"],
+      ["2026.08~", "안성시 정보공개심의위원회"],
+      ["2026.06~", "서울시공익활동지원센터 공익활동 아카이브 기획위원"],
+      ["2026.04~", "10·29이태원참사 특별조사위원회 정보공개심의위원회"],
+      ["2024.01~", "민주화운동기념사업회 사업실명제 심의위원회"]
+    ]},
+    { name:"이전", items:[
+      ["2024.01~2025.12", "행정안전부 정보공개위원회"],
+      ["2021~2025", "동작구청 정책실명제 심의위원"],
+      ["~2026.01", "강남서초교육지원청 정보공개심의위원"],
+      ["2024.01~", "동부교육지원청 정보공개심의위원"],
+      ["2021.05~", "남부교육지원청 정보공개심의위원"],
+      ["2019.04~", "서부교육지원청 정보공개심의위원"],
+      ["2019.03~2023.03", "서울시 예산성과금 심의위원"],
+      ["2019.01~2023.01", "금천구청 정보공개심의위원"],
+      ["2019.09~2023.09", "강동구청 보육정책위원회"],
+      ["2019.01~2022.12", "동작구청 정보공개심의위원"],
+      ["2018.01~2021.12", "서울시설공단 정보공개심의위원"],
+      ["2017.03~2021.03", "강동구청 정보공개심의위원"]
+    ]}
+  ]},
+  { id:"lect", name:"강의", groups:[
+    { name:"2026", items:[
+      ["2월", "서부교육지원청", "공무원"],
+      ["3월", "관악구청", "공무원"],
+      ["4월", "인천광역시 인재개발원 핵심중견리더과정", "공무원"],
+      ["6월", "강동구청", "공무원"],
+      ["6월", "한국언론진흥재단 지역언론 맞춤 정책·기획보도 전략 연수", "언론인"],
+      ["", "한국전파진흥협회 데이터사이언스와 저널리즘 아카데미 5기·6기", "언론지망생"],
+      ["7월", "세이브더칠드런 아동권리옹호 전문교육", "활동가"],
+      ["8월", "부산시민운동지원센터 데이터액티비즘스쿨", "시민·활동가"],
+      ["9월", "한국사회복지관협회 사회복지관 종사자 특별교육", "사회복지사"]
+    ]},
+    { name:"2025", items:[
+      ["", "강동구청", "공무원"],
+      ["", "관악공동행동", "시민"],
+      ["", "한국전파진흥협회 데이터사이언스와 저널리즘 아카데미 3기·4기", "언론지망생"],
+      ["", "청주시청", "공무원"],
+      ["", "한국언론진흥재단", "언론인"],
+      ["", "인천광역시사회복지사협의회", "사회복지사"],
+      ["", "충북시민사회지원센터", "활동가"]
+    ]},
+    { name:"2024", items:[
+      ["", "청주시", "공무원"],
+      ["", "한국전파진흥협회 데이터사이언스와 저널리즘 아카데미 1기·2기", "언론지망생"],
+      ["", "한국언론진흥재단", "언론인"],
+      ["", "가평군", "공무원"],
+      ["", "녹색교통운동", "대학생"],
+      ["", "한국언론진흥재단 대구지사", "언론인"]
+    ]},
+    { name:"2023", items:[
+      ["", "옹진군청", "공무원"],
+      ["", "노무현재단", "시민"],
+      ["", "경기도자원봉사센터 (2회)", "시민"],
+      ["", "부천시민연합", "시민"],
+      ["", "녹색교통운동", "시민"],
+      ["", "한국언론진흥재단", "언론인"],
+      ["", "경희대 산학협력단", "시민"]
+    ]}
+  ]},
+  { id:"res", name:"연구", research:true, items:[
+    ["2026", "주민 알권리 확대와 경기도의회 투명성 강화를 위한 의정활동 정보공개 개선방안 연구", "경기도의회 · 보조연구원"],
+    ["2020", "경기도 정보공개 실태 분석 및 개선방안 연구", "경기도지속가능발전협의회 · 보조연구원"],
+    ["2020", "공공기관의 시민참여를 위한 정보공개 개선 연구", "전국민주노동조합총연맹 공공운수노조 · 보조연구원"]
+  ]}
+];
+
+function row(it, kind) {
+  if (kind === "lect") {
+    const date = it[0] ? it[0] + " · " : "";
+    return `<li><span class="t">${it[1]}</span><span class="d">${date}${it[2]}</span></li>`;
+  }
+  if (kind === "res") {
+    return `<li class="res"><span class="t">${it[1]}<br><span class="aud">${it[2]}</span></span><span class="d">${it[0]}</span></li>`;
+  }
+  return `<li><span class="t">${it[1]}</span><span class="d">${it[0]}</span></li>`;
+}
+
+document.getElementById("nav").innerHTML = S.map(s => `<a href="#${s.id}">${s.name}</a>`).join("");
+let h = "";
+S.forEach(s => {
+  const kind = s.id === "lect" ? "lect" : (s.research ? "res" : "");
+  h += `<h2 id="${s.id}">${s.name}</h2>`;
+  if (s.groups) {
+    s.groups.forEach(g => { h += `<h3>${g.name}</h3><ul>${g.items.map(it => row(it, kind)).join("")}</ul>`; });
+  } else {
+    h += `<ul>${s.items.map(it => row(it, kind)).join("")}</ul>`;
+  }
+});
+document.getElementById("main").innerHTML = h;
+
+function setStamp() {
+  const d = new Date();
+  document.getElementById("stamp").textContent =
+    "기준일 : " + d.getFullYear() + "년 " + (d.getMonth() + 1) + "월 " + d.getDate() + "일";
+}
+window.addEventListener("beforeprint", setStamp);
+setStamp();
+
+document.getElementById("pdf").addEventListener("click", () => {
+  const prev = document.title;
+  document.title = "조민지_프로필";
+  window.print();
+  document.title = prev;
+});
+</script>
+</body>
+</html>
